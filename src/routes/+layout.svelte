@@ -1,21 +1,30 @@
 <script lang="ts">
-	import './layout.css';
-	import { site } from '$lib/seo';
+	import { onMount } from 'svelte';
+	import { page } from '$app/state';
+	import '$lib/styles/global.css';
+	import Header from '$lib/components/layout/Header.svelte';
+	import IntroLoader from '$lib/components/layout/IntroLoader.svelte';
+	import ContactFooter from '$lib/components/home/ContactFooter.svelte';
+	import { startDayPaletteSync } from '$lib/day-palette';
 
 	let { children } = $props();
+
+	const normalizedPath = $derived(page.url.pathname.replace(/\/+$/, '') || '/');
+	const showContactFooter = $derived(normalizedPath !== '/contact');
+
+	onMount(() => startDayPaletteSync());
 </script>
 
-<svelte:head>
-	<meta name="author" content={site.name} />
-	<meta
-		name="robots"
-		content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
-	/>
-	<meta name="googlebot" content="index, follow" />
-</svelte:head>
+<IntroLoader />
 
-<div class="backdrop" aria-hidden="true"></div>
+<a href="#main-content" class="skip-link">Skip to main content</a>
 
-<main id="main-content">
+<Header />
+
+<main id="main-content" tabindex="-1">
 	{@render children()}
 </main>
+
+{#if showContactFooter}
+	<ContactFooter />
+{/if}

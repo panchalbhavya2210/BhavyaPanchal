@@ -4,6 +4,9 @@ import adapter from '@sveltejs/adapter-vercel';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 
+const pendingRoutes = new Set<string>();
+// Every internal route is implemented; keep this guard for any future placeholders.
+
 export default defineConfig({
 	plugins: [
 		tailwindcss(),
@@ -17,7 +20,13 @@ export default defineConfig({
 			adapter: adapter(),
 			preprocess: [mdsvex({ extensions: ['.svx', '.md'] })],
 			extensions: ['.svelte', '.svx', '.md'],
-			experimental: { handleRenderingErrors: true }
+			experimental: { handleRenderingErrors: true },
+			prerender: {
+				handleHttpError: ({ status, path, message }) => {
+					if (status === 404 && pendingRoutes.has(path)) return;
+					throw new Error(message);
+				}
+			}
 		})
 	]
 });

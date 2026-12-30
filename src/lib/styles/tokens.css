@@ -1,0 +1,265 @@
+/*
+ * Design tokens
+ * DESIGN.md is the contract. Raw theme tokens live here and are mapped into
+ * Tailwind v4 theme variables below. Components consume semantic tokens or
+ * the shared utility classes in global.css only.
+ */
+
+@theme {
+	--font-display: 'Space Grotesk', Arial, sans-serif;
+	--font-body: Inter, Arial, sans-serif;
+	--font-mono: 'Geist Mono', ui-monospace, monospace;
+}
+
+@theme inline {
+	--color-canvas: var(--canvas);
+	--color-surface: var(--surface);
+	--color-surface-raised: var(--surface-raised);
+	--color-text: var(--text);
+	--color-text-secondary: var(--text-secondary);
+	--color-text-muted: var(--text-muted);
+	--color-border: var(--border);
+	--color-border-interactive: var(--border-interactive);
+	--color-focus: var(--focus);
+	--color-link-accent: var(--link-accent);
+	--color-success: var(--success);
+	--color-error: var(--error);
+}
+
+/* --------------------------------------------------------------------------
+ * Light theme (default server fallback)
+ * -------------------------------------------------------------------------- */
+:root {
+	color-scheme: light;
+
+	--canvas: #ffffff;
+	--surface: #f7f7f7;
+	--surface-raised: #f0f0f0;
+	--text: #101010;
+	--text-secondary: #525252;
+	--text-muted: #666666;
+	--border: #e0e0e0;
+	--border-interactive: #858585;
+	--focus: #5930b8;
+	--link-accent: #5930b8;
+	--success: #087443;
+	--error: #b42318;
+
+	/* Daily palette — defaults to Friday / afterglow for deterministic SSR.
+	   The bootstrap script sets data-palette from the visitor's local weekday. */
+	--p1: #875cff;
+	--p2: #e94e9b;
+	--p3: #ff8958;
+	--t1: #5930b8;
+	--t2: #b52268;
+	--t3: #a83d16;
+	--d1: #875cff;
+	--d2: #e94e9b;
+	--d3: #ff8958;
+
+	--gradient-art: linear-gradient(105deg, var(--p1) 0%, var(--p2) 50%, var(--p3) 100%);
+	--gradient-text: linear-gradient(105deg, var(--t1) 0%, var(--t2) 50%, var(--t3) 100%);
+
+	/* Art-directed light artwork */
+	--art-body-opacity: 0.92;
+	--art-glow-opacity: 0.24;
+	--art-orbit: rgba(82, 82, 82, 0.22);
+	--art-orbit-strong: rgba(82, 82, 82, 0.32);
+	--art-grain-opacity: 0.52;
+	--art-grain-blend: multiply;
+	--art-star: var(--p3);
+	--art-star-muted: var(--text-muted);
+
+	/* Layout */
+	--header-height: 56px;
+	--gutter: 20px;
+	--section-gap: 64px;
+
+	/* Primary display type — one shared scale for every hero/section heading */
+	--display-size: clamp(2.375rem, 10.5vw, 6rem);
+	--display-weight: 500;
+	--display-leading: 0.98;
+	--display-tracking: -0.055em;
+
+	/* Motion — Apple-like long-tail eases with a spring for micro-interactions */
+	--ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+	--ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+	--ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+	--ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+	--duration-micro: 160ms;
+	--duration-control: 320ms;
+	--duration-reveal: 920ms;
+	--duration-cinematic: 1400ms;
+}
+
+@supports (animation-timing-function: linear(0, 1)) {
+	:root {
+		/* Critically damped spring with a small settle overshoot */
+		--ease-spring: linear(
+			0,
+			0.009,
+			0.035 2.1%,
+			0.141,
+			0.281 6.7%,
+			0.723 12.9%,
+			0.938 16.7%,
+			1.017,
+			1.077,
+			1.121,
+			1.149 24.3%,
+			1.159,
+			1.163,
+			1.161,
+			1.154 29.9%,
+			1.129 32.8%,
+			1.051 39.6%,
+			1.017 43.1%,
+			0.991,
+			0.977 51%,
+			0.974 53.8%,
+			0.975 57.1%,
+			0.997 69.8%,
+			1.003 76.9%,
+			1.004 83.8%,
+			1
+		);
+	}
+}
+
+/* --------------------------------------------------------------------------
+ * Dark theme
+ * -------------------------------------------------------------------------- */
+:root[data-theme='dark'] {
+	color-scheme: dark;
+
+	--canvas: #000000;
+	--surface: #0a0a0a;
+	--surface-raised: #111111;
+	--text: #f5f5f5;
+	--text-secondary: #b3b3b3;
+	--text-muted: #8c8c8c;
+	--border: #262626;
+	--border-interactive: #737373;
+	--focus: #c4a7ff;
+	--link-accent: #c4a7ff;
+	--success: #65d6a0;
+	--error: #ff8a8a;
+
+	--gradient-text: linear-gradient(105deg, var(--d1) 0%, var(--d2) 50%, var(--d3) 100%);
+
+	/* Art-directed dark artwork: full grainy gradient fill + luminous edge glow */
+	--art-body-opacity: 0.96;
+	--art-glow-opacity: 0.46;
+	--art-orbit: rgba(255, 255, 255, 0.13);
+	--art-orbit-strong: rgba(255, 255, 255, 0.22);
+	--art-grain-opacity: 0.82;
+	--art-grain-blend: overlay;
+	--art-star: #fff6eb;
+}
+
+/* Weekly palettes — predeclared selectors keep the bootstrap free of inline
+   style injection. Text stops are contrast-validated separately per theme. */
+:root[data-palette='glacier'] {
+	--p1: #164bff;
+	--p2: #22d3ee;
+	--p3: #a5f3fc;
+	--t1: #164bbd;
+	--t2: #006c85;
+	--t3: #176a78;
+	--d1: #5e7bff;
+	--d2: #22d3ee;
+	--d3: #a5f3fc;
+}
+
+:root[data-palette='ember'] {
+	--p1: #d4145a;
+	--p2: #ff512f;
+	--p3: #ffc371;
+	--t1: #a31245;
+	--t2: #b52d16;
+	--t3: #925015;
+	--d1: #ff5c8a;
+	--d2: #ff6a4d;
+	--d3: #ffc371;
+}
+
+:root[data-palette='verdant'] {
+	--p1: #006b54;
+	--p2: #00c896;
+	--p3: #c6ff68;
+	--t1: #006b54;
+	--t2: #007b60;
+	--t3: #4d6810;
+	--d1: #19b48f;
+	--d2: #00c896;
+	--d3: #c6ff68;
+}
+
+:root[data-palette='nebula'] {
+	--p1: #4338ca;
+	--p2: #9333ea;
+	--p3: #f472b6;
+	--t1: #4338ca;
+	--t2: #7920ad;
+	--t3: #a52169;
+	--d1: #7c74ff;
+	--d2: #b36bff;
+	--d3: #f472b6;
+}
+
+:root[data-palette='afterglow'] {
+	--p1: #875cff;
+	--p2: #e94e9b;
+	--p3: #ff8958;
+	--t1: #5930b8;
+	--t2: #b52268;
+	--t3: #a83d16;
+	--d1: #875cff;
+	--d2: #e94e9b;
+	--d3: #ff8958;
+}
+
+:root[data-palette='solar'] {
+	--p1: #ff6b00;
+	--p2: #ffca28;
+	--p3: #fff3b0;
+	--t1: #a63c00;
+	--t2: #8a5900;
+	--t3: #786000;
+	--d1: #ff6b00;
+	--d2: #ffca28;
+	--d3: #fff3b0;
+}
+
+:root[data-palette='dreamscape'] {
+	--p1: #6478e8;
+	--p2: #b8a4e8;
+	--p3: #f5b8d0;
+	--t1: #3949a8;
+	--t2: #68539c;
+	--t3: #9b456e;
+	--d1: #6478e8;
+	--d2: #b8a4e8;
+	--d3: #f5b8d0;
+}
+
+@media (min-width: 48rem) {
+	:root {
+		--header-height: 56px;
+		--gutter: 32px;
+		--section-gap: 96px;
+	}
+}
+
+@media (min-width: 64rem) {
+	:root {
+		--gutter: 40px;
+	}
+}
+
+@media (min-width: 90rem) {
+	:root {
+		--gutter: 64px;
+		--section-gap: 128px;
+	}
+}

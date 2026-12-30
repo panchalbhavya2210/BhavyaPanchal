@@ -1,0 +1,104 @@
+# Bhavya Panchal — Portfolio
+
+> Personal portfolio website for Bhavya Panchal, a full-stack developer based in Ahmedabad, India.
+
+## Current scope
+
+The portfolio is fully implemented: shared design system, navigation shell, useful 404 route, intro motion loader, homepage sections (hero, technology strip, Selected Work, About, Experience, shared Contact footer), the Work gallery, all seven `/work/[slug]` case-study pages, About, Experience and Contact. Live routes:
+
+- `/` — Homepage hero, technology strip, Selected Work, About preview, Experience preview
+- `/work` — Project Index gallery with All / Web / Mobile / Tools filters, featured Wallnut bar and six-project grid
+- `/work/[slug]` — Seven case-study pages (wallnut, ats-platform, kreonow, delivery-planner, sourcein, fii-fpi-tracker, authentic-ent)
+- `/about` — Minimal About page with hero, illustration, signature, approach, expertise and beyond sections
+- `/experience` — Expandable career timeline with education and downloadable résumé
+- `/contact` — Contact screen with form, interactive Ahmedabad map, FAQ, elsewhere links and its own footer strip
+- `POST /api/contact` — Contact form delivery via Gmail SMTP (nodemailer)
+- `/sitemap.xml` — Canonical sitemap listing every live route
+
+Every page except `/contact` ends with the shared ContactFooter band from `+layout.svelte`; `/contact` renders its own minimal footer strip matching its mockup.
+
+## Tech stack
+
+- **Framework**: SvelteKit (Svelte 5 runes mode), TypeScript
+- **Styling**: Tailwind CSS v4 plus semantic CSS custom properties in `src/lib/styles`
+- **Fonts**: self-hosted latin variable WOFF2 subsets — Space Grotesk (display), Inter (body), Geist Mono (labels), in `static/fonts`
+- **Icons**: Lucide (`@lucide/svelte`) for outline UI icons; inline SVG marks for the technology strip
+- **Artwork**: original inline SVG ribbon (`src/lib/components/home/HeroArtwork.svelte`) and hand-built SVG Ahmedabad map (`src/lib/components/contact/AhmedabadMap.svelte`); no canvas/WebGL
+- **Animation**: CSS keyframes/transitions + `use:reveal` IntersectionObserver reveals (no GSAP dependency)
+- **Motion**: Apple-style easing tokens, `use:reveal` IntersectionObserver reveals, intro loader curtain, pointer-magnetic CTA buttons, mobile tech marquee — all disabled under `prefers-reduced-motion`
+- **Deployment**: Vercel (`@sveltejs/adapter-vercel`), static prerendering
+- **Package manager**: Yarn
+
+## Structure
+
+```
+src/
+├── lib/
+│   ├── actions/                   # reveal.ts (scroll reveals), magnetic.ts (CTA pointer pull)
+│   ├── artwork/
+│   │   ├── ribbon.ts              # Shared ribbon path geometry
+│   │   └── signature.ts           # Vector signature strokes
+│   ├── components/
+│   │   ├── home/                  # Hero, HeroArtwork, TechStrip, SelectedWork, AboutPreview, ExperiencePreview, ContactFooter
+│   │   ├── layout/                # Header, MobileNav, IntroLoader
+│   │   ├── seo/                   # Seo.svelte (head metadata + JSON-LD)
+│   │   ├── ui/                    # Container, GradientText, Wordmark, SignatureLogo, TextLink, ActionLink
+│   │   ├── work/                  # WorkGallery, CaseStudyView, etc.
+│   │   └── contact/               # ContactForm, ContactFaq, AhmedabadMap
+│   ├── content/                   # profile, navigation, technologies, projects, work, case-studies, about, experience, contact
+│   ├── styles/                    # tokens.css (themes/tokens/motion), global.css
+│   ├── seo.ts                     # Site metadata + schema helpers
+│   ├── palettes.ts                # 7 daily palette definitions
+│   └── day-palette.ts             # Local-weekday palette sync (midnight + tab visibility)
+└── routes/
+    ├── +layout.svelte             # Shell: intro loader, skip link, header, main, shared ContactFooter
+    ├── +page.svelte               # Homepage + metadata/JSON-LD
+    ├── +error.svelte              # 404 / error page
+    ├── work/                      # Gallery + [slug] dynamic case studies
+    ├── about/                     # About page
+    ├── experience/                # Experience page
+    ├── contact/                   # Contact page
+    ├── api/contact/+server.ts     # Contact form delivery endpoint
+    └── sitemap.xml/+server.ts     # Canonical sitemap
+static/
+├── artwork/                       # About illustration masks, silk-field.png
+├── fonts/                         # Self-hosted WOFF2 subsets + licenses
+├── favicon.svg, icons, og-image   # Signature brand assets
+├── signature.svg                  # Standalone vector signature
+├── images/work/                   # 800/1600 AVIF + WebP project mockups (7 projects)
+├── resume/bhavya-panchal-resume.pdf # Downloadable one-page résumé
+├── init.js                        # Pre-paint theme and local-weekday palette bootstrap
+└── robots.txt, manifest.json, humans.txt
+```
+
+## Scripts
+
+| Command | Description |
+|---|---|
+| `yarn dev` | Start Vite dev server |
+| `yarn build` | Production build |
+| `yarn preview` | Preview production build |
+| `yarn run check` | svelte-check type checking (use `yarn run check`; `yarn check` is Yarn's built-in integrity command) |
+| `yarn lint` | Prettier check + ESLint |
+| `yarn format` | Format with Prettier |
+
+## Notes
+
+- Theme follows the system preference via `static/init.js` before paint (a previously stored `bp-theme` value is still honored); the header no longer has a theme toggle.
+- The accent palette rotates automatically by the visitor's local weekday (Sunday → Saturday, 7 palettes in `src/lib/palettes.ts`); there is no visible selector. It updates at local midnight and when returning to the tab via `src/lib/day-palette.ts`. `--gradient-art` exposes today's palette as a gradient.
+- The hero artwork has a pointer-driven silk bend using an inline SVG filter + `static/artwork/silk-field.png` (localized UV displacement, 30px max, 220px radius, delta-time easing, pauses offscreen, disabled for touch and reduced motion). No WebGL canvas.
+- Motion: `tokens.css` defines the ease curves (`--ease-out-expo`, `--ease-in-out`, spring `linear()`), durations and stagger primitives. `IntroLoader.svelte` drives a pre-paint `data-intro` gate set in `static/init.js`; the loader is a minimal 3px-tall line whose fill animates across today's local-weekday palette gradient in CSS, then a six-slat curtain lifts while removing the gate so hero choreography reveals. A 4.6s failsafe clears the gate if hydration fails; reduced-motion skips the loader.
+- Brand mark: Bhavya's handwritten signature is the logo across the header/footer wordmark, intro loader, favicon and app icons. Vector strokes live in `src/lib/artwork/signature.ts`; `SignatureLogo.svelte` renders them with theme-aware `currentColor` strokes.
+- Header: 56px tall, signature logo at left + navigation at right. It stays visible at the top, slides away when scrolling down (after ~8px), and returns when scrolling back up a little. The desktop active nav marker is a small gradient bar pinned to the bottom edge of the header.
+- Scroll reveals use `use:reveal` (`src/lib/actions/reveal.ts`) with CSS custom properties (`--reveal-y`, `--reveal-delay`, `--reveal-blur`, `--reveal-scale`).
+- Primary display headings (Hero name, Selected Work, About statement, Experience, Contact, Project Index) share `.type-display`: Space Grotesk, weight 500, one responsive size token `--display-size: clamp(2.375rem, 10.5vw, 6rem)`, leading `0.98`, tracking `-0.055em`. Smaller card/role titles stay subordinate.
+- About page (`/about`): editorial hero with gradient eyebrow, shared `.type-display` heading, lead paragraphs, signature logo and a theme-aware mask illustration (`about-lines.png` + `about-sun.png`; lines use currentColor, sun uses the palette gradient). An anchor CTA scrolls to `My approach to engineering` (3 principles), followed by `Technical expertise and tools` (grouped skill chips + CTA to `/work`) and `Beyond development`. Biography copy is draft and the signature artwork is illustrative. Metadata uses AboutPage/Person/WebSite/Breadcrumb JSON-LD.
+- Work page (`/work`): Project Index heading, All / Web / Mobile / Tools filters with an active gradient underline, a featured Wallnut bar and a responsive three-column grid of the remaining projects with staggered reveals. Content lives in `src/lib/content/work.ts`; assets are generated from the supplied gallery mockup as 800/1600 AVIF + WebP.
+- Case-study pages (`/work/[slug]`): Wallnut mockup layout with back link, numbered eyebrow, shared `.type-display` title, summary, Role/Platform/Stack meta list, large hero image, sticky glass section tabs with scrollspy (tucked under `--header-offset`), previous/next project links and CreativeWork/WebPage/Breadcrumb/Person/WebSite JSON-LD. Content lives in `src/lib/content/case-studies.ts`.
+- Experience page (`/experience`): minimal accordion timeline driven by `src/lib/content/experience.ts` (latest role expanded by default, previous roles toggle with smooth grid-row transitions, plus/minus icon morph, daily-palette date bars/bullets/period, contributions and slash-separated stack). Employment copy is marked provisional. Below: Education (GTU B.Tech, details to be verified) and résumé download (`ActionLink` with `download`, file at `/resume/bhavya-panchal-resume.pdf`). Metadata uses WebPage/ItemList/Person/WebSite/Breadcrumb JSON-LD.
+- Experience preview on the homepage reads from the same `src/lib/content/experience.ts` and renders a responsive timeline with a secondary `ActionLink` to `/experience`.
+- Contact page (`/contact`): single-screen hero built from the supplied mockup — gradient eyebrow rule, `Let's talk.` heading (gradient highlight on "talk"), lead copy, Email me / GitHub / LinkedIn links, copy-email control, gradient swoosh and an underline-style form (name, email, inquiry-type chips, message, honeypot) posting JSON to `POST /api/contact` with inline success/error status and direct email fallback. Below the fold: `02 / Where I am` with a monochrome inline SVG Ahmedabad map (city-level, zoom + pan controls, keyboard support, daily-palette location marker), `03 / FAQ` accordion, and `04 / Elsewhere` links (GitHub, LinkedIn, Email, Résumé download). It replaces the shared ContactFooter with its own footer strip (`© 2026 Bhavya Panchal` / `Ahmedabad, India · UTC+5:30`). Metadata uses ContactPage/ContactPoint/FAQPage/Person/WebSite/Breadcrumb JSON-LD. Content lives in `src/lib/content/contact.ts`.
+- SEO: `Seo.svelte` centralises title, description, canonical, robots, author, keywords, Open Graph, Twitter cards and JSON-LD. Every live page uses unique metadata + structured data; sitemap lists home, `/work`, `/about`, `/experience`, `/contact` and all 7 case-study URLs; 404 remains noindex.
+- CTAs use `ActionLink.svelte` (magnetic pointer pull, spotlight, dual-glyph icon swap, press scale; supports link/button, external, and download modes). The mobile hero presents the artwork in a rounded framed banner with a location chip, and the technology strip becomes an edge-faded marquee under `48rem`.
+- Verified contact channels: email `panchalbhavya2210@gmail.com`, GitHub `panchalbhavya2210`, LinkedIn `bhavyapanchal`.
+- Contact form email delivery uses `GMAIL_USER`, `GMAIL_APP_PASSWORD` and optional `OWNER_EMAIL` from `.env.example`. The API validates required fields, inquiry type, lengths and email shape, and sends plain-text + HTML email with the inquiry type in the subject. If credentials are absent it returns a clear configuration message and the UI offers the direct email fallback.

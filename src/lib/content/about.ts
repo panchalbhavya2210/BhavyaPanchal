@@ -24,7 +24,7 @@ export const aboutPage = {
 	titleLead: 'Hey, I’m',
 	titleHighlight: 'Bhavya',
 	paragraphs: [
-		'I’m a full-stack engineer based in Ahmedabad, India. I started with frontend development and now build the APIs and databases behind the screens, too.',
+		'I’m a full-stack developer based in Ahmedabad, India. I started with frontend development in React and TypeScript and now build the Node.js APIs and PostgreSQL databases behind the screens, too.',
 		'Away from the keyboard, I’m usually chasing a good story in a game or planning a trip to the mountains.'
 	],
 	approachCta: {
@@ -69,15 +69,40 @@ export const aboutPage = {
 		groups: [
 			{
 				label: 'Frontend',
-				items: ['React', 'Next.js', 'SvelteKit', 'TypeScript', 'Tailwind CSS']
+				items: [
+					'React.js',
+					'Next.js',
+					'SvelteKit',
+					'Vue.js',
+					'Nuxt.js',
+					'TypeScript',
+					'Tailwind CSS'
+				]
 			},
 			{
 				label: 'Backend & data',
-				items: ['Node.js', 'PostgreSQL', 'Prisma', 'REST APIs']
+				items: [
+					'Node.js',
+					'Express.js',
+					'REST APIs',
+					'PostgreSQL',
+					'Prisma',
+					'MongoDB',
+					'Supabase',
+					'Firebase'
+				]
 			},
 			{
-				label: 'Mobile & local data',
+				label: 'Mobile & local-first',
 				items: ['React Native', 'Expo', 'SQLite']
+			},
+			{
+				label: 'Integrations & cloud',
+				items: ['Stripe', 'Monday CRM', 'Twilio', 'Zapier', 'Vercel', 'Netlify']
+			},
+			{
+				label: 'UI & tools',
+				items: ['MUI', 'Framer Motion', 'Chart.js', 'Swiper', 'Figma', 'Git']
 			}
 		] satisfies readonly ExpertiseGroup[]
 	},

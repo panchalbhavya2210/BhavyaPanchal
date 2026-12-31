@@ -4,8 +4,8 @@
 
 <div class="tech-marquee">
 	<ul class="tech-track tech-strip" aria-label="Technologies I work with">
-		{#each technologyMarks as technology, index (technology.id)}
-			<li class="tech-item" style={`--i:${index}`}>
+		{#each technologyMarks as technology (technology.id)}
+			<li class="tech-item">
 				<svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
 					<path d={technology.path} fill="currentColor"></path>
 				</svg>
@@ -15,8 +15,8 @@
 	</ul>
 
 	<ul class="tech-track tech-track--clone tech-strip" aria-hidden="true">
-		{#each technologyMarks as technology, index (technology.id)}
-			<li class="tech-item" style={`--i:${index}`}>
+		{#each technologyMarks as technology (technology.id)}
+			<li class="tech-item">
 				<svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
 					<path d={technology.path} fill="currentColor"></path>
 				</svg>
@@ -45,10 +45,8 @@
 		gap: 30px;
 		min-width: max-content;
 		padding-right: 30px;
-	}
-
-	:global(html:not([data-intro])) .tech-track {
 		animation: bp-marquee 28s linear infinite;
+		will-change: transform;
 	}
 
 	.tech-marquee:hover .tech-track {
@@ -56,17 +54,10 @@
 	}
 
 	.tech-item {
-		--intro-y: 12px;
-		--intro-blur: 4px;
 		display: inline-flex;
 		align-items: center;
 		gap: 8px;
 		min-width: 0;
-		opacity: 0;
-	}
-
-	:global(html:not([data-intro])) .tech-item {
-		animation: bp-fade 820ms var(--ease-out-expo) calc(740ms + var(--i) * 55ms) both;
 	}
 
 	.tech-icon {

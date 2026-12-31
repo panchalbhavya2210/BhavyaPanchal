@@ -4,35 +4,81 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 
-		<!-- Pre-paint bootstrap: applies saved/system theme and today's local-weekday palette -->
-		<script src="/init.js"></script>
-
-		<!-- Google Tag Manager -->
+		<!-- Pre-paint bootstrap (inline, no extra request): saved/system theme + today's local-weekday palette -->
 		<script>
-			(function (w, d, s, l, i) {
-				w[l] = w[l] || [];
-				w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-				var f = d.getElementsByTagName(s)[0],
-					j = d.createElement(s),
-					dl = l != 'dataLayer' ? '&l=' + l : '';
-				j.async = true;
-				j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
-				f.parentNode.insertBefore(j, f);
-			})(window, document, 'script', 'dataLayer', 'GTM-59CQJZR9');
+			(function () {
+				var root = document.documentElement;
+				var theme = null;
+				try {
+					theme = window.localStorage.getItem('bp-theme');
+				} catch (e) {}
+				if (theme !== 'light' && theme !== 'dark') {
+					theme =
+						window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+							? 'dark'
+							: 'light';
+				}
+				root.setAttribute('data-theme', theme);
+				root.style.colorScheme = theme;
+				var dayPalettes = [
+					'dreamscape',
+					'glacier',
+					'ember',
+					'verdant',
+					'nebula',
+					'afterglow',
+					'solar'
+				];
+				root.setAttribute('data-palette', dayPalettes[new Date().getDay()] || 'afterglow');
+			})();
 		</script>
-		<!-- End Google Tag Manager -->
 
-		<!-- Google Analytics -->
-		<script async src="https://www.googletagmanager.com/gtag/js?id=G-LQJDCQ1ZPR"></script>
+		<!-- Google Analytics (GA4) — single integration. The GTM container was loading
+		     a duplicate gtag.js beside this direct snippet, so GTM is no longer embedded.
+		     gtag.js loads on the first interaction (or six seconds after load for quiet
+		     readers) so it never competes with first paint or blocks the main thread.
+		     The queued config still sends exactly one page_view per page load. -->
 		<script>
-			window.dataLayer = window.dataLayer || [];
-			function gtag() {
-				dataLayer.push(arguments);
-			}
-			gtag('js', new Date());
-			gtag('config', 'G-LQJDCQ1ZPR');
+			(function (w, d) {
+				w.dataLayer = w.dataLayer || [];
+				w.gtag = function () {
+					w.dataLayer.push(arguments);
+				};
+				w.gtag('js', new Date());
+				w.gtag('config', 'G-LQJDCQ1ZPR');
+
+				var loaded = false;
+				function load() {
+					if (loaded) return;
+					loaded = true;
+					var s = d.createElement('script');
+					s.async = true;
+					s.src = 'https://www.googletagmanager.com/gtag/js?id=G-LQJDCQ1ZPR';
+					d.head.appendChild(s);
+				}
+
+				var events = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+				function cleanup() {
+					for (var i = 0; i < events.length; i++) w.removeEventListener(events[i], onInteract);
+				}
+				function onInteract() {
+					cleanup();
+					load();
+				}
+				for (var i = 0; i < events.length; i++) {
+					w.addEventListener(events[i], onInteract, { once: true, passive: true });
+				}
+
+				function onLoad() {
+					w.setTimeout(function () {
+						cleanup();
+						load();
+					}, 6000);
+				}
+				if (d.readyState === 'complete') onLoad();
+				else w.addEventListener('load', onLoad, { once: true });
+			})(window, document);
 		</script>
-		<!-- End Google Analytics -->
 
 		<!-- Theme + misc -->
 		<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
@@ -52,7 +98,7 @@
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<link rel="manifest" href="/manifest.json" />
 
-		<!-- Critical font + third-party preconnects -->
+		<!-- Critical above-the-fold fonts: display (LCP), body and mono labels -->
 		<link
 			rel="preload"
 			as="font"
@@ -60,22 +106,19 @@
 			href="/fonts/space-grotesk-latin.woff2"
 			crossorigin
 		/>
-		<link rel="preconnect" href="https://www.googletagmanager.com" />
+		<link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin.woff2" crossorigin />
+		<link
+			rel="preload"
+			as="font"
+			type="font/woff2"
+			href="/fonts/geist-mono-latin.woff2"
+			crossorigin
+		/>
 
 		%sveltekit.head%
 	</head>
 
 	<body data-sveltekit-preload-data="hover">
-		<!-- Google Tag Manager (noscript) -->
-		<noscript
-			><iframe
-				src="https://www.googletagmanager.com/ns.html?id=GTM-59CQJZR9"
-				height="0"
-				width="0"
-				style="display: none; visibility: hidden"
-			></iframe
-		></noscript>
-		<!-- End Google Tag Manager (noscript) -->
 		<div style="display: contents">%sveltekit.body%</div>
 	</body>
 </html>

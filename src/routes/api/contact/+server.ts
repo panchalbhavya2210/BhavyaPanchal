@@ -69,21 +69,28 @@ export async function POST({ request }: { request: Request }) {
 		return json({ error: 'Please enter a valid email address.' }, { status: 400 });
 	}
 
-	const user = process.env.GMAIL_USER;
-	const pass = process.env.GMAIL_APP_PASSWORD;
+	// Zoho Mail SMTP. Host depends on the account's data centre
+	// (smtp.zoho.in for India, smtp.zoho.com globally, smtp.zoho.eu for the EU).
+	const host = process.env.ZOHO_SMTP_HOST?.trim() || 'smtp.zoho.com';
+	const parsedPort = Number.parseInt(process.env.ZOHO_SMTP_PORT ?? '', 10);
+	const port = Number.isFinite(parsedPort) && parsedPort > 0 ? parsedPort : 465;
+	const user = process.env.ZOHO_USER?.trim();
+	const pass = process.env.ZOHO_APP_PASSWORD;
 
 	if (!user || !pass) {
 		return json({ error: 'Email delivery is not configured right now.' }, { status: 503 });
 	}
 
-	const to = process.env.OWNER_EMAIL || user;
+	const to = process.env.OWNER_EMAIL?.trim() || user;
 	const safeName = name.replace(/[\r\n]+/g, ' ').trim();
 	const safeMessage = escapeHtml(message).replace(/\r?\n/g, '<br />');
 
 	const transporter = nodemailer.createTransport({
-		host: 'smtp.gmail.com',
-		port: 587,
-		secure: false,
+		host,
+		port,
+		// 465 uses implicit TLS; 587 upgrades with STARTTLS.
+		secure: port === 465,
+		requireTLS: port !== 465,
 		auth: { user, pass }
 	});
 

@@ -3,15 +3,17 @@
  *
  * Case-study fields (role, technologies, problem, approach, architecture,
  * outcome, lessons) are intentionally optional and only filled in when
- * verified content is ready. Homepage previews currently use the approved
- * anonymized/illustrative mockups in /static/images/work.
+ * verified content is ready. Homepage previews use the assets in
+ * /static/images/work — real Wallnut screens for the flagship project and
+ * illustrative mockups for the other projects.
  */
 export type ProjectMedia = {
 	alt: string;
 	width: number;
 	height: number;
-	avif: { small: string; large: string };
-	webp: { small: string; large: string };
+	/** small = 480w, medium = 800w, large = 1600w */
+	avif: { small: string; medium: string; large: string };
+	webp: { small: string; medium: string; large: string };
 };
 
 export type Project = {
@@ -31,14 +33,12 @@ export type Project = {
 
 export type SelectedWorkSection = {
 	id: string;
-	eyebrow: string;
 	title: string;
 	projects: readonly Project[];
 };
 
 export const selectedWorkSection: SelectedWorkSection = {
 	id: 'work',
-	eyebrow: 'Selected Work',
 	title: 'Selected Work',
 	projects: [
 		{
@@ -47,15 +47,17 @@ export const selectedWorkSection: SelectedWorkSection = {
 			caption: 'Offline personal finance',
 			href: '/work/wallnut',
 			media: {
-				alt: 'Illustrative mockup of the Wallnut offline personal finance app showing a phone with a balance overview and spending chart.',
+				alt: 'Wallnut Android app screens showing the Accounts net worth breakdown, the Home Safe to Spend card and the Cash flow statement.',
 				width: 1600,
 				height: 1000,
 				avif: {
-					small: '/images/work/wallnut-800.avif',
+					small: '/images/work/wallnut-480.avif',
+					medium: '/images/work/wallnut-800.avif',
 					large: '/images/work/wallnut-1600.avif'
 				},
 				webp: {
-					small: '/images/work/wallnut-800.webp',
+					small: '/images/work/wallnut-480.webp',
+					medium: '/images/work/wallnut-800.webp',
 					large: '/images/work/wallnut-1600.webp'
 				}
 			}
@@ -70,11 +72,13 @@ export const selectedWorkSection: SelectedWorkSection = {
 				width: 1600,
 				height: 1000,
 				avif: {
-					small: '/images/work/ats-800.avif',
+					small: '/images/work/ats-480.avif',
+					medium: '/images/work/ats-800.avif',
 					large: '/images/work/ats-1600.avif'
 				},
 				webp: {
-					small: '/images/work/ats-800.webp',
+					small: '/images/work/ats-480.webp',
+					medium: '/images/work/ats-800.webp',
 					large: '/images/work/ats-1600.webp'
 				}
 			}
@@ -89,11 +93,13 @@ export const selectedWorkSection: SelectedWorkSection = {
 				width: 1600,
 				height: 1000,
 				avif: {
-					small: '/images/work/kreonow-800.avif',
+					small: '/images/work/kreonow-480.avif',
+					medium: '/images/work/kreonow-800.avif',
 					large: '/images/work/kreonow-1600.avif'
 				},
 				webp: {
-					small: '/images/work/kreonow-800.webp',
+					small: '/images/work/kreonow-480.webp',
+					medium: '/images/work/kreonow-800.webp',
 					large: '/images/work/kreonow-1600.webp'
 				}
 			}

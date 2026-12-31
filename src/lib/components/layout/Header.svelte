@@ -21,12 +21,21 @@
 	});
 
 	onMount(() => {
-		let lastY = Math.max(0, window.scrollY);
+		// Read scroll position only inside the scroll handler. Touching scrollY
+		// in onMount would force a synchronous layout right after hydration.
+		let lastY = 0;
+		let primed = false;
 		let ticking = false;
 
 		function update() {
 			ticking = false;
 			const y = Math.max(0, window.scrollY);
+
+			if (!primed) {
+				primed = true;
+				lastY = y;
+				return;
+			}
 
 			// Always keep the header visible at the very top.
 			if (y <= TOP_ZONE) {

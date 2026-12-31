@@ -15,16 +15,19 @@
 		webSiteSchema
 	} from '$lib/seo';
 
-	const title = `About — ${site.name}, Full-Stack Developer`;
+	const title = `About — ${site.name}, Full-Stack Developer in Ahmedabad`;
 	const description =
-		'Meet Bhavya Panchal — a full-stack engineer in Ahmedabad, India building frontend interfaces, APIs and databases, plus the principles behind his work.';
+		'Meet Bhavya Panchal — a full-stack developer in Ahmedabad, India working with React, TypeScript, Node.js and PostgreSQL across interfaces, APIs and databases.';
 	const path = '/about';
 	const keywords = [
 		'About Bhavya Panchal',
-		'full-stack engineer Ahmedabad',
-		'frontend developer India',
-		'React developer',
-		'SvelteKit developer',
+		'Bhavya Panchal developer',
+		'full stack developer Ahmedabad',
+		'React developer Ahmedabad',
+		'frontend developer Ahmedabad',
+		'TypeScript developer India',
+		'SvelteKit developer India',
+		'Node.js developer',
 		'APIs and databases',
 		'web developer portfolio'
 	];

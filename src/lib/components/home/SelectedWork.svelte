@@ -5,26 +5,19 @@
 
 	let {
 		id,
-		eyebrow,
 		title,
 		projects
 	}: {
 		id: string;
-		eyebrow: string;
 		title: string;
 		projects: readonly Project[];
 	} = $props();
 
-	const imageSizes = '(min-width: 1440px) 430px, (min-width: 768px) 33vw, calc(100vw - 40px)';
+	const imageSizes = '(min-width: 1440px) 420px, (min-width: 768px) 30vw, calc(100vw - 40px)';
 </script>
 
 <section class="selected-work" {id} aria-labelledby="selected-work-title">
 	<div class="site-container selected-inner">
-		<p class="selected-eyebrow type-label" use:reveal={{ y: 14, blur: 4 }}>
-			<span class="selected-eyebrow-text">{eyebrow}</span>
-			<span class="accent-rule selected-rule" aria-hidden="true"></span>
-		</p>
-
 		<h2
 			id="selected-work-title"
 			class="selected-heading type-display"
@@ -48,17 +41,17 @@
 							<picture>
 								<source
 									type="image/avif"
-									srcset={`${project.media.avif.small} 800w, ${project.media.avif.large} 1600w`}
+									srcset={`${project.media.avif.small} 480w, ${project.media.avif.medium} 800w, ${project.media.avif.large} 1600w`}
 									sizes={imageSizes}
 								/>
 								<source
 									type="image/webp"
-									srcset={`${project.media.webp.small} 800w, ${project.media.webp.large} 1600w`}
+									srcset={`${project.media.webp.small} 480w, ${project.media.webp.medium} 800w, ${project.media.webp.large} 1600w`}
 									sizes={imageSizes}
 								/>
 								<img
 									src={project.media.webp.large}
-									srcset={`${project.media.webp.small} 800w, ${project.media.webp.large} 1600w`}
+									srcset={`${project.media.webp.small} 480w, ${project.media.webp.medium} 800w, ${project.media.webp.large} 1600w`}
 									sizes={imageSizes}
 									width={project.media.width}
 									height={project.media.height}
@@ -95,33 +88,7 @@
 		border-bottom: 1px solid var(--border);
 	}
 
-	.selected-eyebrow {
-		display: flex;
-		align-items: center;
-		gap: 18px;
-		color: var(--text-secondary);
-		text-transform: uppercase;
-	}
-
-	.selected-eyebrow-text {
-		white-space: nowrap;
-	}
-
-	.selected-eyebrow .accent-rule {
-		width: 84px;
-	}
-
-	.selected-rule {
-		transform-origin: left center;
-		transition: transform 1050ms var(--ease-out-expo) 260ms;
-	}
-
-	:global(.selected-eyebrow.reveal:not(.is-revealed)) .selected-rule {
-		transform: scaleX(0);
-	}
-
 	.selected-heading {
-		margin-top: 24px;
 		color: var(--text);
 	}
 
@@ -301,10 +268,6 @@
 	}
 
 	@media (min-width: 48rem) {
-		.selected-heading {
-			margin-top: 28px;
-		}
-
 		.work-grid {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 			gap: 28px;

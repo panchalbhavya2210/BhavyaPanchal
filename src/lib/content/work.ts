@@ -17,6 +17,10 @@ export type WorkProject = {
 	href: string;
 	category: WorkCategory;
 	featured?: boolean;
+	/** Short introduction shown only in the featured showcase on /work. */
+	intro?: string;
+	/** Tools shown as chips in the featured showcase. */
+	stack?: readonly string[];
 	media: ProjectMedia;
 };
 
@@ -30,7 +34,7 @@ export type WorkPageContent = {
 
 export const workPage: WorkPageContent = {
 	title: 'Project Index',
-	featuredLabel: 'Featured',
+	featuredLabel: 'Featured project',
 	othersTitle: 'Other projects',
 	caseStudyLabel: 'View case study',
 	projects: [
@@ -41,16 +45,21 @@ export const workPage: WorkPageContent = {
 			href: '/work/wallnut',
 			category: 'Mobile',
 			featured: true,
+			intro:
+				'An offline-first Android finance app built on one SQLite ledger. Wallnut works out your net worth, keeps transfers out of your spending, and turns bills, budgets and paydays into a single daily Safe to Spend number.',
+			stack: ['React Native', 'Expo', 'SQLite', 'TypeScript'],
 			media: {
-				alt: 'Illustrative mockup of the Wallnut offline personal finance app showing a phone with a balance overview and spending chart.',
+				alt: 'Wallnut Android app screens showing the Accounts net worth breakdown, the Home Safe to Spend card and the Cash flow statement.',
 				width: 1600,
 				height: 1000,
 				avif: {
-					small: '/images/work/wallnut-800.avif',
+					small: '/images/work/wallnut-480.avif',
+					medium: '/images/work/wallnut-800.avif',
 					large: '/images/work/wallnut-1600.avif'
 				},
 				webp: {
-					small: '/images/work/wallnut-800.webp',
+					small: '/images/work/wallnut-480.webp',
+					medium: '/images/work/wallnut-800.webp',
 					large: '/images/work/wallnut-1600.webp'
 				}
 			}
@@ -66,11 +75,13 @@ export const workPage: WorkPageContent = {
 				width: 1600,
 				height: 1000,
 				avif: {
-					small: '/images/work/ats-800.avif',
+					small: '/images/work/ats-480.avif',
+					medium: '/images/work/ats-800.avif',
 					large: '/images/work/ats-1600.avif'
 				},
 				webp: {
-					small: '/images/work/ats-800.webp',
+					small: '/images/work/ats-480.webp',
+					medium: '/images/work/ats-800.webp',
 					large: '/images/work/ats-1600.webp'
 				}
 			}
@@ -86,11 +97,13 @@ export const workPage: WorkPageContent = {
 				width: 1600,
 				height: 1000,
 				avif: {
-					small: '/images/work/kreonow-800.avif',
+					small: '/images/work/kreonow-480.avif',
+					medium: '/images/work/kreonow-800.avif',
 					large: '/images/work/kreonow-1600.avif'
 				},
 				webp: {
-					small: '/images/work/kreonow-800.webp',
+					small: '/images/work/kreonow-480.webp',
+					medium: '/images/work/kreonow-800.webp',
 					large: '/images/work/kreonow-1600.webp'
 				}
 			}
@@ -106,11 +119,13 @@ export const workPage: WorkPageContent = {
 				width: 1600,
 				height: 900,
 				avif: {
-					small: '/images/work/delivery-planner-800.avif',
+					small: '/images/work/delivery-planner-480.avif',
+					medium: '/images/work/delivery-planner-800.avif',
 					large: '/images/work/delivery-planner-1600.avif'
 				},
 				webp: {
-					small: '/images/work/delivery-planner-800.webp',
+					small: '/images/work/delivery-planner-480.webp',
+					medium: '/images/work/delivery-planner-800.webp',
 					large: '/images/work/delivery-planner-1600.webp'
 				}
 			}
@@ -126,11 +141,13 @@ export const workPage: WorkPageContent = {
 				width: 1600,
 				height: 900,
 				avif: {
-					small: '/images/work/sourcein-800.avif',
+					small: '/images/work/sourcein-480.avif',
+					medium: '/images/work/sourcein-800.avif',
 					large: '/images/work/sourcein-1600.avif'
 				},
 				webp: {
-					small: '/images/work/sourcein-800.webp',
+					small: '/images/work/sourcein-480.webp',
+					medium: '/images/work/sourcein-800.webp',
 					large: '/images/work/sourcein-1600.webp'
 				}
 			}
@@ -146,11 +163,13 @@ export const workPage: WorkPageContent = {
 				width: 1600,
 				height: 900,
 				avif: {
-					small: '/images/work/fii-fpi-800.avif',
+					small: '/images/work/fii-fpi-480.avif',
+					medium: '/images/work/fii-fpi-800.avif',
 					large: '/images/work/fii-fpi-1600.avif'
 				},
 				webp: {
-					small: '/images/work/fii-fpi-800.webp',
+					small: '/images/work/fii-fpi-480.webp',
+					medium: '/images/work/fii-fpi-800.webp',
 					large: '/images/work/fii-fpi-1600.webp'
 				}
 			}
@@ -166,11 +185,13 @@ export const workPage: WorkPageContent = {
 				width: 1600,
 				height: 900,
 				avif: {
-					small: '/images/work/authentic-ent-800.avif',
+					small: '/images/work/authentic-ent-480.avif',
+					medium: '/images/work/authentic-ent-800.avif',
 					large: '/images/work/authentic-ent-1600.avif'
 				},
 				webp: {
-					small: '/images/work/authentic-ent-800.webp',
+					small: '/images/work/authentic-ent-480.webp',
+					medium: '/images/work/authentic-ent-800.webp',
 					large: '/images/work/authentic-ent-1600.webp'
 				}
 			}

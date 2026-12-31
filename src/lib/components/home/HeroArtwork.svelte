@@ -344,23 +344,24 @@
 			</clipPath>
 		</defs>
 
-		<!-- Hairline orbits — decorative, revealed stroke by stroke -->
+		<!-- Hairline orbits — decorative, revealed stroke by stroke. Their
+		     leftmost point stays at x≈292 so they never cross the hero copy column. -->
 		<g class="art-orbits">
 			<ellipse
 				class="orbit-line orbit-line--1"
-				cx="430"
-				cy="306"
-				rx="452"
-				ry="252"
+				cx="560"
+				cy="300"
+				rx="280"
+				ry="210"
 				pathLength="1"
-				transform="rotate(-24 430 306)"
+				transform="rotate(-24 560 300)"
 				fill="none"
 				stroke="var(--art-orbit)"
 				stroke-width="1.2"
 			/>
 			<path
 				class="orbit-line orbit-line--2"
-				d="M 40 458 C 168 276 404 168 716 206"
+				d="M 296 424 C 400 282 540 184 716 206"
 				pathLength="1"
 				fill="none"
 				stroke="var(--art-orbit)"
@@ -476,105 +477,6 @@
 		opacity: 0.8;
 	}
 
-	/* --- Entrance choreography (starts when the loader curtain lifts) ------- */
-	.orbit-line {
-		stroke-dasharray: 1;
-		stroke-dashoffset: 1;
-		opacity: 0;
-	}
-
-	.art-ribbon {
-		opacity: 0;
-		transform-box: view-box;
-		transform-origin: 430px 310px;
-	}
-
-	.art-star-core {
-		transform-box: fill-box;
-		transform-origin: center;
-		opacity: 0;
-	}
-
-	.art-star-halo {
-		opacity: 0;
-	}
-
-	:global(html:not([data-intro])) .orbit-line--1 {
-		animation: orbit-draw 1800ms var(--ease-out-expo) 420ms both;
-	}
-
-	:global(html:not([data-intro])) .orbit-line--2 {
-		animation: orbit-draw 1700ms var(--ease-out-expo) 560ms both;
-	}
-
-	:global(html:not([data-intro])) .orbit-line--3 {
-		animation: orbit-draw 1500ms var(--ease-out-expo) 700ms both;
-	}
-
-	:global(html:not([data-intro])) .art-ribbon {
-		animation: ribbon-in 1500ms var(--ease-out-expo) 520ms both;
-	}
-
-	:global(html:not([data-intro])) .art-star-halo {
-		animation: halo-in 1200ms var(--ease-out-expo) 980ms both;
-	}
-
-	:global(html:not([data-intro])) .art-star-core {
-		animation:
-			star-pop 1100ms var(--ease-spring) 980ms both,
-			star-twinkle 4.6s ease-in-out 2200ms infinite alternate;
-	}
-
-	@keyframes orbit-draw {
-		from {
-			stroke-dashoffset: 1;
-			opacity: 0;
-		}
-		to {
-			stroke-dashoffset: 0;
-			opacity: 1;
-		}
-	}
-
-	@keyframes ribbon-in {
-		from {
-			opacity: 0;
-			transform: translate(56px, 34px) scale(0.93) rotate(2.4deg);
-		}
-		to {
-			opacity: 1;
-			transform: translate(0, 0) scale(1) rotate(0deg);
-		}
-	}
-
-	@keyframes halo-in {
-		from {
-			opacity: 0;
-		}
-		to {
-			opacity: 1;
-		}
-	}
-
-	@keyframes star-pop {
-		0% {
-			opacity: 0;
-			transform: scale(0.2) rotate(-70deg);
-		}
-		100% {
-			opacity: 1;
-			transform: scale(1) rotate(0deg);
-		}
-	}
-
-	@keyframes star-twinkle {
-		from {
-			opacity: 1;
-			transform: scale(1) rotate(0deg);
-		}
-		to {
-			opacity: 0.78;
-			transform: scale(1.16) rotate(14deg);
-		}
-	}
+	/* The artwork renders complete at first paint; its only motion is the
+	   pointer-driven silk distortion set up in the script above. */
 </style>

@@ -11,11 +11,14 @@
 
 	const keywords = [
 		'Bhavya Panchal',
-		'full-stack developer',
+		'Bhavya Panchal developer',
+		'full stack developer Ahmedabad',
+		'React developer Ahmedabad',
+		'frontend developer Ahmedabad',
+		'TypeScript developer India',
+		'SvelteKit developer India',
 		'web developer Ahmedabad',
-		'React developer',
-		'SvelteKit developer',
-		'TypeScript',
+		'React Native developer',
 		'portfolio'
 	];
 </script>
@@ -32,7 +35,6 @@
 
 <SelectedWork
 	id={selectedWorkSection.id}
-	eyebrow={selectedWorkSection.eyebrow}
 	title={selectedWorkSection.title}
 	projects={selectedWorkSection.projects}
 />

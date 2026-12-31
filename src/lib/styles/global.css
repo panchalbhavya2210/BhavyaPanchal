@@ -56,11 +56,6 @@
 		text-size-adjust: 100%;
 	}
 
-	html[data-intro],
-	html[data-intro] body {
-		overflow: hidden;
-	}
-
 	html[data-theme='dark'] {
 		color-scheme: dark;
 	}
@@ -520,57 +515,10 @@
 
 /* --------------------------------------------------------------------------
  * Motion primitives
- * Intro choreography waits for the loader curtain to lift (html[data-intro]).
- * Without the attribute — or under reduced motion — content resolves to its
- * resting state immediately.
+ * Above-the-fold content is painted in its final state on the first frame:
+ * no loader gate, no opacity or blur entrances on hero text. The pointer-driven
+ * hero artwork and the mobile technology marquee are the only load-time motion.
  * -------------------------------------------------------------------------- */
-@keyframes bp-rise {
-	from {
-		opacity: 0;
-		transform: translate3d(0, 112%, 0);
-	}
-	to {
-		opacity: 1;
-		transform: translate3d(0, 0, 0);
-	}
-}
-
-@keyframes bp-fade {
-	from {
-		opacity: 0;
-		transform: translate3d(0, var(--intro-y, 22px), 0);
-		filter: blur(var(--intro-blur, 8px));
-	}
-	to {
-		opacity: 1;
-		transform: translate3d(0, 0, 0);
-		filter: blur(0);
-	}
-}
-
-@keyframes bp-pop {
-	0% {
-		opacity: 0;
-		transform: scale(0.35) rotate(-24deg);
-	}
-	60% {
-		opacity: 1;
-	}
-	100% {
-		opacity: 1;
-		transform: scale(1) rotate(0deg);
-	}
-}
-
-@keyframes bp-draw {
-	from {
-		transform: scaleX(0);
-	}
-	to {
-		transform: scaleX(1);
-	}
-}
-
 @keyframes bp-marquee {
 	from {
 		transform: translate3d(0, 0, 0);
@@ -578,61 +526,6 @@
 	to {
 		transform: translate3d(-100%, 0, 0);
 	}
-}
-
-@keyframes bp-float {
-	0%,
-	100% {
-		transform: translate3d(0, 0, 0);
-	}
-	50% {
-		transform: translate3d(0, -6px, 0);
-	}
-}
-
-html:not([data-intro]) .intro-rise {
-	animation: bp-rise var(--intro-duration, 1100ms) var(--ease-out-expo) var(--intro-delay, 0ms) both;
-}
-
-html:not([data-intro]) .intro-fade {
-	animation: bp-fade var(--intro-duration, 1000ms) var(--ease-out-expo) var(--intro-delay, 0ms) both;
-}
-
-html:not([data-intro]) .intro-pop {
-	animation: bp-pop var(--intro-duration, 900ms) var(--ease-spring) var(--intro-delay, 0ms) both;
-}
-
-html:not([data-intro]) .intro-draw {
-	animation: bp-draw var(--intro-duration, 1000ms) var(--ease-out-expo) var(--intro-delay, 0ms) both;
-}
-
-html[data-intro] .intro-rise,
-html[data-intro] .intro-fade,
-html[data-intro] .intro-pop,
-html[data-intro] .intro-draw {
-	animation: none !important;
-	opacity: 0;
-}
-
-html[data-intro] .intro-rise {
-	transform: translate3d(0, 112%, 0);
-}
-
-html[data-intro] .intro-fade {
-	transform: translate3d(0, var(--intro-y, 22px), 0);
-	filter: blur(var(--intro-blur, 8px));
-}
-
-html[data-intro] .intro-pop {
-	transform: scale(0.35) rotate(-24deg);
-}
-
-html[data-intro] .intro-draw {
-	transform: scaleX(0);
-}
-
-.intro-draw {
-	transform-origin: left center;
 }
 
 /* Scroll reveal — paired with use:reveal */
@@ -702,10 +595,6 @@ html[data-intro] .intro-draw {
 		transition-delay: 0ms !important;
 	}
 
-	.intro-rise,
-	.intro-fade,
-	.intro-pop,
-	.intro-draw,
 	.reveal {
 		opacity: 1 !important;
 		transform: none !important;

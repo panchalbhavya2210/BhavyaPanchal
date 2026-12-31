@@ -102,7 +102,7 @@ export const contactPage = {
 				label: 'Résumé',
 				description: 'Download the one-page PDF',
 				href: '/resume/bhavya-panchal-resume.pdf',
-				download: 'Bhavya-Panchal-Resume.pdf'
+				download: 'Bhavya-Panchal-Fullstack-Developer.pdf'
 			}
 		] satisfies readonly ElsewhereLink[]
 	}

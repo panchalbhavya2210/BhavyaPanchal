@@ -3,12 +3,13 @@ export type NavItem = {
 	href: string;
 };
 
-/** Primary navigation. Lab and Blog join only when real content exists. */
+/** Primary navigation. Lab joins only when real content exists. */
 export const primaryNavigation: NavItem[] = [
 	{ label: 'Home', href: '/' },
 	{ label: 'Work', href: '/work' },
 	{ label: 'About', href: '/about' },
 	{ label: 'Experience', href: '/experience' },
+	{ label: 'Blog', href: '/blog' },
 	{ label: 'Contact', href: '/contact' }
 ];
 

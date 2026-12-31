@@ -16,8 +16,9 @@
 	const project = $derived(data.project);
 	const content = $derived(data.content);
 	const hero = $derived(data.hero);
+	const sections = $derived(data.sections);
 
-	const title = $derived(`${project.title} — ${content.kind} | ${site.name}`);
+	const title = $derived(`${content.seoTitle} | ${site.name}`);
 	const description = $derived(content.seoDescription);
 	const image = $derived({
 		src: hero.webp,
@@ -84,4 +85,4 @@
 	schemas={[personSchema(), webSiteSchema(), pageSchema, caseSchema, breadcrumbs]}
 />
 
-<CaseStudyView {project} {content} {hero} previous={data.previous} next={data.next} />
+<CaseStudyView {project} {content} {hero} {sections} previous={data.previous} next={data.next} />

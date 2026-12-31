@@ -2,7 +2,7 @@
 	import { reveal } from '$lib/actions/reveal';
 	import ActionLink from '$lib/components/ui/ActionLink.svelte';
 	import Seo from '$lib/components/seo/Seo.svelte';
-	import { experiencePage } from '$lib/content/experience';
+	import { experiencePage, type EducationEntry } from '$lib/content/experience';
 	import {
 		absoluteUrl,
 		breadcrumbSchema,
@@ -12,18 +12,20 @@
 		webSiteSchema
 	} from '$lib/seo';
 
-	const title = `Experience — ${site.name}, Full-Stack Developer`;
+	const title = `Experience — ${site.name}, Full-Stack Developer in Ahmedabad`;
 	const description =
-		'Experience timeline of Bhavya Panchal — full-stack development with React, TypeScript, Express and PostgreSQL, plus frontend work at eQuest Solutions.';
+		'Experience timeline of Bhavya Panchal — Full-Stack Engineer at Sole Point Tech Solutions and Frontend Developer at eQuest Solutions, working with React, Next.js, TypeScript, Node.js and PostgreSQL.';
 	const path = '/experience';
 	const keywords = [
 		'Bhavya Panchal experience',
-		'full-stack developer experience',
-		'frontend developer experience',
+		'full stack developer Ahmedabad',
+		'Full-Stack Engineer Ahmedabad',
+		'Sole Point Tech Solutions',
 		'eQuest Solutions',
+		'frontend developer experience',
 		'React developer Ahmedabad',
-		'TypeScript developer',
-		'Express PostgreSQL'
+		'Next.js developer Ahmedabad',
+		'TypeScript developer'
 	];
 
 	const rolesId = `${absoluteUrl(path)}#roles`;
@@ -56,6 +58,8 @@
 		}),
 		mainEntity: { '@id': rolesId }
 	};
+
+	const educationEntries: readonly EducationEntry[] = experiencePage.education.entries;
 
 	let openRoles = $state<Record<string, boolean>>({
 		[experiencePage.roles[0].id]: true
@@ -167,10 +171,6 @@
 			{/each}
 		</div>
 
-		<p class="experience-provisional type-label" use:reveal={{ y: 14, blur: 4 }}>
-			{experiencePage.provisionalNote}
-		</p>
-
 		<div class="experience-after">
 			<section
 				class="experience-education"
@@ -187,7 +187,7 @@
 				</h2>
 
 				<ul class="education-list">
-					{#each experiencePage.education.entries as entry (entry.degree)}
+					{#each educationEntries as entry (entry.degree)}
 						<li class="education-item">
 							<h3 class="education-degree">{entry.degree}</h3>
 							<p class="education-institution">{entry.institution}</p>
@@ -452,12 +452,6 @@
 
 	.experience-stack-sep {
 		color: var(--text-muted);
-	}
-
-	.experience-provisional {
-		margin-top: 20px;
-		color: var(--text-muted);
-		letter-spacing: 0.06em;
 	}
 
 	.experience-after {

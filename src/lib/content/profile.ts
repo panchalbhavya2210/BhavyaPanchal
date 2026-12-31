@@ -7,7 +7,7 @@ export const profile = {
 	role: 'Full-Stack Developer',
 	roleLabel: 'Full-stack engineer',
 	heroDescription:
-		'I design, build and ship scalable web applications. Focused on clean interfaces, reliable systems and real‑world impact.',
+		'I build software for problems I understand. From offline finance apps to recruitment platforms, I work across design, frontend and backend.',
 	location: {
 		city: 'Ahmedabad',
 		region: 'Gujarat',
@@ -17,10 +17,10 @@ export const profile = {
 	email: 'panchalbhavya2210@gmail.com',
 	github: 'https://github.com/panchalbhavya2210',
 	linkedin: 'https://www.linkedin.com/in/bhavyapanchal',
-	url: 'https://bhavyapanchal.in',
-	title: 'Bhavya Panchal | Full-Stack Developer',
+	url: 'https://www.bhavyapanchal.in',
+	title: 'Bhavya Panchal — Full-Stack Developer in Ahmedabad',
 	description:
-		'Bhavya Panchal is a full-stack developer in Ahmedabad, India, designing and building scalable web applications with clean interfaces and reliable systems.',
+		'Full-stack developer based in Ahmedabad, India, building web and mobile applications with React, TypeScript, Node.js and PostgreSQL. Explore my work.',
 	ogImage: '/og-image.png'
 } as const;
 
@@ -31,7 +31,7 @@ export const aboutPreview = {
 	statementSecond: 'I want to',
 	statementHighlight: 'use myself',
 	paragraphs: [
-		'I’m Bhavya, a full-stack engineer based in Ahmedabad.',
+		'I’m Bhavya, a full-stack developer in Ahmedabad. I work across React, TypeScript, Node.js and PostgreSQL, from the interface down to the database.',
 		'I built Wallnut to track my own spending offline. At work, I built a hiring platform that helps recruiters follow each application from interview to offer.'
 	],
 	cta: {

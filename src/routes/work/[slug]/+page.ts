@@ -21,6 +21,7 @@ export const load: PageLoad = ({ params }) => {
 		project: result.project,
 		content: result.content,
 		hero: result.hero,
+		sections: result.content.sections,
 		previous,
 		next
 	};

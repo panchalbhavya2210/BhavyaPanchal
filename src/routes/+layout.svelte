@@ -3,7 +3,6 @@
 	import { page } from '$app/state';
 	import '$lib/styles/global.css';
 	import Header from '$lib/components/layout/Header.svelte';
-	import IntroLoader from '$lib/components/layout/IntroLoader.svelte';
 	import ContactFooter from '$lib/components/home/ContactFooter.svelte';
 	import { startDayPaletteSync } from '$lib/day-palette';
 
@@ -14,8 +13,6 @@
 
 	onMount(() => startDayPaletteSync());
 </script>
-
-<IntroLoader />
 
 <a href="#main-content" class="skip-link">Skip to main content</a>
 

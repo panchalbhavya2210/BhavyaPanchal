@@ -11,48 +11,31 @@
 		<div class="site-container hero-content">
 			<div class="hero-copy">
 				<p class="hero-eyebrow type-label">
-					<span class="hero-eyebrow-dot intro-pop" style="--intro-delay: 20ms" aria-hidden="true"
-					></span>
-					<span
-						class="hero-eyebrow-text intro-fade"
-						style="--intro-delay: 110ms; --intro-y: 10px; --intro-blur: 0px"
-						>Full-stack engineer</span
-					>
-					<span class="accent-rule intro-draw" style="--intro-delay: 260ms" aria-hidden="true"
-					></span>
+					<span class="hero-eyebrow-dot" aria-hidden="true"></span>
+					<span class="hero-eyebrow-text">Full-stack engineer</span>
+					<span class="accent-rule" aria-hidden="true"></span>
 				</p>
 
 				<h1 id="hero-title" class="hero-name type-display">
 					<span class="hero-line-mask">
-						<span class="hero-name-line intro-rise" style="--intro-delay: 160ms">Bhavya</span>
+						<span class="hero-name-line">Bhavya</span>
 					</span>
 					<span class="hero-line-mask">
-						<span class="hero-name-line intro-rise" style="--intro-delay: 250ms">
-							<GradientText>Panchal</GradientText><span
-								class="hero-period intro-pop"
-								style="--intro-delay: 700ms"
-								aria-hidden="true">.</span
+						<span class="hero-name-line">
+							<GradientText>Panchal</GradientText><span class="hero-period" aria-hidden="true"
+								>.</span
 							>
 						</span>
 					</span>
 				</h1>
 
-				<p class="hero-description intro-fade" style="--intro-delay: 400ms">
+				<p class="hero-description">
 					{profile.heroDescription}
 				</p>
 
 				<div class="hero-actions">
+					<ActionLink href="#work" label="Explore my work" icon="down" variant="primary" />
 					<ActionLink
-						className="intro-fade"
-						style="--intro-delay: 520ms"
-						href="#work"
-						label="Explore my work"
-						icon="down"
-						variant="primary"
-					/>
-					<ActionLink
-						className="intro-fade"
-						style="--intro-delay: 610ms"
 						href={`mailto:${profile.email}`}
 						label="Email me"
 						icon="mail"
@@ -63,10 +46,7 @@
 		</div>
 
 		<div class="hero-visual">
-			<div
-				class="hero-art-frame intro-fade"
-				style="--intro-delay: 560ms; --intro-y: 36px; --intro-blur: 14px; --intro-duration: 1320ms"
-			>
+			<div class="hero-art-frame">
 				<HeroArtwork />
 				<div class="hero-banner-caption" aria-hidden="true">
 					<span class="hero-banner-dot"></span>
@@ -76,7 +56,7 @@
 		</div>
 
 		<div class="site-container hero-footer">
-			<p class="hero-location intro-fade" style="--intro-delay: 840ms">
+			<p class="hero-location">
 				<span class="hero-location-dash" aria-hidden="true"></span>
 				<span>Based in {profile.location.display}</span>
 				<span class="hero-location-dot" aria-hidden="true"></span>
@@ -182,13 +162,15 @@
 		margin-top: 28px;
 	}
 
+	/* On phones the artwork floats edge-to-edge on the page instead of sitting
+	   inside its own framed card, so it reads as part of the hero composition. */
 	.hero-visual {
 		order: 2;
 		position: relative;
 		z-index: 1;
 		width: 100%;
-		margin: 26px auto 0;
-		padding-inline: var(--gutter);
+		margin: 8px auto 0;
+		padding-inline: 0;
 		pointer-events: none;
 	}
 
@@ -196,30 +178,12 @@
 		position: relative;
 		overflow: hidden;
 		aspect-ratio: 4 / 3;
-		border: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
-		border-radius: 26px;
-		background:
-			radial-gradient(
-				90% 80% at 82% 16%,
-				color-mix(in srgb, var(--p3) 20%, transparent),
-				transparent 62%
-			),
-			radial-gradient(
-				80% 70% at 16% 88%,
-				color-mix(in srgb, var(--p1) 14%, transparent),
-				transparent 64%
-			),
-			var(--surface);
-		box-shadow:
-			inset 0 1px 0 color-mix(in srgb, var(--canvas) 70%, transparent),
-			0 30px 60px -30px color-mix(in srgb, var(--p2) 38%, transparent),
-			0 1px 2px color-mix(in srgb, var(--text) 6%, transparent);
 	}
 
 	.hero-banner-caption {
 		position: absolute;
-		left: 16px;
-		bottom: 16px;
+		left: var(--gutter);
+		bottom: 14px;
 		display: inline-flex;
 		align-items: center;
 		gap: 8px;
@@ -252,7 +216,7 @@
 		order: 3;
 		position: relative;
 		z-index: 2;
-		margin-top: 26px;
+		margin-top: 16px;
 		background-color: var(--canvas);
 	}
 
@@ -382,12 +346,16 @@
 	}
 
 	@media (min-width: 64rem) {
-		.hero-copy {
-			max-width: 600px;
-		}
-
 		.hero-footer {
 			display: flex;
+		}
+	}
+
+	/* The copy column only widens to 600px once the artwork's orbits can no
+	   longer reach it; between 48rem and 80rem the 52% cap keeps a clear lane. */
+	@media (min-width: 80rem) {
+		.hero-copy {
+			max-width: 600px;
 		}
 	}
 </style>

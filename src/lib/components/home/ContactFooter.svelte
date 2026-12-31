@@ -1,6 +1,7 @@
 <script lang="ts">
 	import ArrowUp from '@lucide/svelte/icons/arrow-up';
 	import ArrowUpRight from '@lucide/svelte/icons/arrow-up-right';
+	import Download from '@lucide/svelte/icons/download';
 	import { reveal } from '$lib/actions/reveal';
 	import ActionLink from '$lib/components/ui/ActionLink.svelte';
 	import { profile } from '$lib/content/profile';
@@ -232,7 +233,17 @@
 		<footer class="contact-bar" aria-label="Site footer">
 			<p class="contact-copy">© {year} {profile.name}</p>
 
-			<ul class="contact-socials" aria-label="Social links">
+			<ul class="contact-socials" aria-label="Résumé and social links">
+				<li>
+					<a
+						class="contact-resume"
+						href="/resume/bhavya-panchal-resume.pdf"
+						download="Bhavya-Panchal-Fullstack-Developer.pdf"
+					>
+						Résumé
+						<Download size={15} strokeWidth={1.8} aria-hidden="true" />
+					</a>
+				</li>
 				{#each socialLinks as link (link.label)}
 					<li>
 						<a href={link.href} target="_blank" rel="noopener noreferrer">
@@ -563,6 +574,11 @@
 	.contact-socials a:hover :global(svg),
 	.contact-socials a:focus-visible :global(svg) {
 		transform: translate(2px, -2px);
+	}
+
+	.contact-socials a.contact-resume:hover :global(svg),
+	.contact-socials a.contact-resume:focus-visible :global(svg) {
+		transform: translateY(2px);
 	}
 
 	.contact-top-button:hover :global(svg),

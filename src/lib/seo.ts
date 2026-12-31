@@ -43,7 +43,7 @@ export function personSchema(): Record<string, unknown> {
 		sameAs: [site.github, site.linkedin],
 		alumniOf: {
 			'@type': 'EducationalOrganization',
-			name: 'Gujarat Technological University'
+			name: 'Hasmukh Goswami College of Engineering'
 		},
 		knowsLanguage: ['English', 'Hindi', 'Gujarati'],
 		knowsAbout: [
@@ -53,13 +53,22 @@ export function personSchema(): Record<string, unknown> {
 			'React',
 			'Next.js',
 			'SvelteKit',
+			'Vue.js',
+			'Nuxt.js',
 			'TypeScript',
+			'JavaScript',
 			'Node.js',
+			'Express.js',
+			'REST APIs',
 			'PostgreSQL',
 			'Prisma',
+			'MongoDB',
+			'Supabase',
 			'Tailwind CSS',
 			'React Native',
-			'Expo'
+			'Expo',
+			'SQLite',
+			'Stripe'
 		]
 	};
 }

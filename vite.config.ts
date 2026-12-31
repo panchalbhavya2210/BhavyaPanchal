@@ -18,6 +18,9 @@ export default defineConfig({
 				experimental: { async: true }
 			},
 			adapter: adapter(),
+			// Inline every stylesheet (all page + component CSS is under this)
+			// so first paint waits on no render-blocking CSS request.
+			inlineStyleThreshold: 60_000,
 			preprocess: [mdsvex({ extensions: ['.svx', '.md'] })],
 			extensions: ['.svelte', '.svx', '.md'],
 			experimental: { handleRenderingErrors: true },

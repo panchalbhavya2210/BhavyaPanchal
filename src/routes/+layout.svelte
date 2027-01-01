@@ -2,8 +2,10 @@
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import '$lib/styles/global.css';
+	import '$lib/styles/resources.css';
 	import Header from '$lib/components/layout/Header.svelte';
 	import ContactFooter from '$lib/components/home/ContactFooter.svelte';
+	import CommandPalette from '$lib/components/resource/CommandPalette.svelte';
 	import { startDayPaletteSync } from '$lib/day-palette';
 
 	let { children } = $props();
@@ -25,3 +27,5 @@
 {#if showContactFooter}
 	<ContactFooter />
 {/if}
+
+<CommandPalette />

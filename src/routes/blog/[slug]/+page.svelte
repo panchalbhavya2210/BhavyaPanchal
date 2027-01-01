@@ -26,6 +26,12 @@
 	const path = $derived(`/blog/${post.slug}`);
 	const title = $derived(`${post.seoTitle} | ${site.name}`);
 	const description = $derived(post.description);
+	const image = $derived({
+		src: `/og/blog/${post.slug}.png`,
+		width: 1200,
+		height: 630,
+		alt: `${post.title} — ${site.name}`
+	});
 	const keywords = $derived([
 		post.title,
 		...post.tags,
@@ -49,7 +55,8 @@
 			type: 'WebPage',
 			name: title,
 			description,
-			path
+			path,
+			image: absoluteUrl(`/og/blog/${post.slug}.png`)
 		})
 	);
 
@@ -64,6 +71,7 @@
 		datePublished: post.date,
 		dateModified: post.date,
 		inLanguage: 'en-IN',
+		image: absoluteUrl(`/og/blog/${post.slug}.png`),
 		articleSection: post.category,
 		keywords: [...post.tags, 'Bhavya Panchal'].join(', '),
 		author: { '@id': `${site.url}/#person` },
@@ -91,6 +99,7 @@
 	{path}
 	type="article"
 	{keywords}
+	{image}
 	schemas={[personSchema(), webSiteSchema(), pageSchema, articleSchema, breadcrumbs]}
 />
 

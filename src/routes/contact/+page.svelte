@@ -8,6 +8,7 @@
 	import ContactFaq from '$lib/components/contact/ContactFaq.svelte';
 	import ContactForm from '$lib/components/contact/ContactForm.svelte';
 	import Seo from '$lib/components/seo/Seo.svelte';
+	import SiteFooterDirectory from '$lib/components/layout/SiteFooterDirectory.svelte';
 	import { contactPage } from '$lib/content/contact';
 	import { profile } from '$lib/content/profile';
 	import {
@@ -427,9 +428,13 @@
 		</div>
 	</section>
 
+	<div class="site-container">
+		<SiteFooterDirectory />
+	</div>
+
 	<footer class="contact-page-footer">
 		<div class="site-container contact-page-footer-inner">
-			<p>© 2026 {profile.name}</p>
+			<p>© {new Date().getFullYear()} {profile.name}</p>
 			<p>{contactPage.location.label} · {contactPage.location.timezone}</p>
 		</div>
 	</footer>

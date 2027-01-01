@@ -3,6 +3,7 @@
 	import { page } from '$app/state';
 	import Wordmark from '$lib/components/ui/Wordmark.svelte';
 	import MobileNav from './MobileNav.svelte';
+	import SearchTrigger from './SearchTrigger.svelte';
 	import { isNavItemActive, primaryNavigation } from '$lib/content/navigation';
 
 	const pathname = $derived(page.url.pathname);
@@ -91,6 +92,7 @@
 				</ul>
 			</nav>
 
+			<SearchTrigger />
 			<MobileNav {pathname} />
 		</div>
 	</div>
@@ -131,7 +133,12 @@
 	.header-actions {
 		display: flex;
 		align-items: center;
+		gap: 8px;
 		height: 100%;
+	}
+
+	.header-actions :global(.command-trigger) {
+		flex: none;
 	}
 
 	.desktop-nav {

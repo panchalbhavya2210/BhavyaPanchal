@@ -4,11 +4,12 @@
 	import Download from '@lucide/svelte/icons/download';
 	import { reveal } from '$lib/actions/reveal';
 	import ActionLink from '$lib/components/ui/ActionLink.svelte';
+	import SiteFooterDirectory from '$lib/components/layout/SiteFooterDirectory.svelte';
 	import { profile } from '$lib/content/profile';
 
 	type FormStatus = 'idle' | 'submitting' | 'success' | 'error';
 
-	const year = 2026;
+	const year = new Date().getFullYear();
 	const gradientId = $props.id();
 	const glowFilterId = `${gradientId}-glow`;
 
@@ -230,36 +231,40 @@
 			</form>
 		</div>
 
-		<footer class="contact-bar" aria-label="Site footer">
-			<p class="contact-copy">© {year} {profile.name}</p>
+		<div class="contact-footer-tail">
+			<SiteFooterDirectory />
 
-			<ul class="contact-socials" aria-label="Résumé and social links">
-				<li>
-					<a
-						class="contact-resume"
-						href="/resume/bhavya-panchal-resume.pdf"
-						download="Bhavya-Panchal-Fullstack-Developer.pdf"
-					>
-						Résumé
-						<Download size={15} strokeWidth={1.8} aria-hidden="true" />
-					</a>
-				</li>
-				{#each socialLinks as link (link.label)}
+			<footer class="contact-bar">
+				<p class="contact-copy">© {year} {profile.name}</p>
+
+				<ul class="contact-socials" aria-label="Résumé and social links">
 					<li>
-						<a href={link.href} target="_blank" rel="noopener noreferrer">
-							{link.label}
-							<ArrowUpRight size={15} strokeWidth={1.8} aria-hidden="true" />
-							<span class="visually-hidden">(opens in a new tab)</span>
+						<a
+							class="contact-resume"
+							href="/resume/bhavya-panchal-resume.pdf"
+							download="Bhavya-Panchal-Fullstack-Developer.pdf"
+						>
+							Résumé
+							<Download size={15} strokeWidth={1.8} aria-hidden="true" />
 						</a>
 					</li>
-				{/each}
-			</ul>
+					{#each socialLinks as link (link.label)}
+						<li>
+							<a href={link.href} target="_blank" rel="noopener noreferrer">
+								{link.label}
+								<ArrowUpRight size={15} strokeWidth={1.8} aria-hidden="true" />
+								<span class="visually-hidden">(opens in a new tab)</span>
+							</a>
+						</li>
+					{/each}
+				</ul>
 
-			<button type="button" class="contact-top-button" onclick={backToTop}>
-				Back to top
-				<ArrowUp size={15} strokeWidth={1.8} aria-hidden="true" />
-			</button>
-		</footer>
+				<button type="button" class="contact-top-button" onclick={backToTop}>
+					Back to top
+					<ArrowUp size={15} strokeWidth={1.8} aria-hidden="true" />
+				</button>
+			</footer>
+		</div>
 	</div>
 </section>
 
@@ -292,6 +297,11 @@
 		display: flex;
 		flex-direction: column;
 		gap: clamp(56px, 7vw, 96px);
+	}
+
+	.contact-footer-tail {
+		display: flex;
+		flex-direction: column;
 	}
 
 	.contact-top {

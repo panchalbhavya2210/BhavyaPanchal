@@ -21,10 +21,10 @@
 	const title = $derived(`${content.seoTitle} | ${site.name}`);
 	const description = $derived(content.seoDescription);
 	const image = $derived({
-		src: hero.webp,
-		width: hero.width,
-		height: hero.height,
-		alt: hero.alt
+		src: `/og/work/${project.slug}.png`,
+		width: 1200,
+		height: 630,
+		alt: `${project.title} — ${content.kind} case study by ${site.name}`
 	});
 
 	const pageSchema = $derived(
@@ -33,7 +33,7 @@
 			name: title,
 			description,
 			path: project.href,
-			image: absoluteUrl(hero.webp)
+			image: absoluteUrl(`/og/work/${project.slug}.png`)
 		})
 	);
 
@@ -50,10 +50,10 @@
 		inLanguage: 'en-IN',
 		image: {
 			'@type': 'ImageObject',
-			url: absoluteUrl(hero.webp),
-			width: hero.width,
-			height: hero.height,
-			caption: hero.alt
+			url: absoluteUrl(`/og/work/${project.slug}.png`),
+			width: 1200,
+			height: 630,
+			caption: image.alt
 		},
 		author: { '@id': `${site.url}/#person` },
 		creator: { '@id': `${site.url}/#person` },

@@ -13,7 +13,7 @@
 
 	const title = 'Work — Web, Mobile & Tool Projects | Bhavya Panchal';
 	const description =
-		'Case studies by Bhavya Panchal across web, mobile and tools — ATS Platform, KreoNow, Wallnut, Delivery Planner, SourceIN, FII/FPI Tracker and AuthENTiC ENT.';
+		'Case studies by Bhavya Panchal across web, mobile and tools — Recruitment Platform, Content Publishing Platform, Wallnut, Delivery Planner, SourceIN, FII/FPI Tracker and AuthENTiC ENT.';
 	const path = '/work';
 	const keywords = [
 		'Bhavya Panchal work',
@@ -21,8 +21,8 @@
 		'web development projects',
 		'mobile app projects',
 		'developer tools',
-		'ATS Platform',
-		'KreoNow',
+		'Recruitment Platform',
+		'Content Publishing Platform',
 		'Wallnut',
 		'Delivery Planner',
 		'SourceIN',

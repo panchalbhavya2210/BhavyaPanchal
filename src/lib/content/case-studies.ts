@@ -600,7 +600,7 @@ LIMIT 50;`
 			}
 		]
 	},
-	'ats-platform': {
+	'recruitment-platform': {
 		number: '02',
 		kind: 'Recruitment platform',
 		summary:
@@ -611,7 +611,7 @@ LIMIT 50;`
 			{ label: 'Stack', value: 'React, TypeScript, Node.js' }
 		],
 		keywords: [
-			'ATS Platform',
+			'Recruitment Platform',
 			'recruitment software',
 			'hiring pipeline',
 			'recruiting dashboard',
@@ -619,14 +619,14 @@ LIMIT 50;`
 			'React',
 			'TypeScript'
 		],
-		seoTitle: 'ATS — Applicant Tracking & Recruitment Software',
+		seoTitle: 'Recruitment Platform — Applicant Tracking & Hiring Software',
 		seoDescription:
-			'ATS Platform case study — a recruitment management platform that helps hiring teams track candidates, interviews and offers in a shared pipeline.',
+			'Recruitment Platform case study — a recruitment management platform that helps hiring teams track candidates, interviews and offers in a shared pipeline.',
 		sections: standardSections({
 			overview: {
 				title: 'Overview',
 				paragraphs: [
-					'ATS Platform is a recruitment management workspace for recruiters, candidates and consultants. It gives every open role a visual pipeline so the team can see where each candidate stands without digging through spreadsheets or email threads.',
+					'Recruitment Platform is a shared hiring workspace for recruiters, candidates and consultants. It gives every open role a visual pipeline so the team can see where each candidate stands without digging through spreadsheets or email threads.',
 					'The product centres on a hiring dashboard that moves applications from first review through interview and offer.'
 				]
 			},
@@ -662,7 +662,7 @@ LIMIT 50;`
 			}
 		})
 	},
-	kreonow: {
+	'content-publishing-platform': {
 		number: '03',
 		kind: 'Content platform',
 		summary:
@@ -673,7 +673,7 @@ LIMIT 50;`
 			{ label: 'Stack', value: 'SvelteKit, TypeScript, Headless CMS' }
 		],
 		keywords: [
-			'KreoNow',
+			'Content Publishing Platform',
 			'content publishing platform',
 			'blog editor',
 			'writing workspace',
@@ -681,14 +681,14 @@ LIMIT 50;`
 			'headless CMS',
 			'SvelteKit'
 		],
-		seoTitle: 'KreoNow — AI Content Publishing Platform',
+		seoTitle: 'Content Publishing Platform — AI Content Publishing Software',
 		seoDescription:
-			'KreoNow case study — a content publishing workspace for drafting, organising and scheduling posts in a focused editor, built by Bhavya Panchal.',
+			'Content Publishing Platform case study — a content publishing workspace for drafting, organising and scheduling posts in a focused editor, built by Bhavya Panchal.',
 		sections: standardSections({
 			overview: {
 				title: 'Overview',
 				paragraphs: [
-					'KreoNow is a content publishing platform for planning, writing and managing articles. It combines a distraction-free editor with a simple publishing workflow so a small team can move from first draft to scheduled post without leaving one workspace.'
+					'A content publishing workspace for planning, writing and managing articles. It combines a distraction-free editor with a simple publishing workflow so a small team can move from first draft to scheduled post without leaving one workspace.'
 				]
 			},
 			problem: {

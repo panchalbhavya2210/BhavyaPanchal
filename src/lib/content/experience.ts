@@ -28,7 +28,7 @@ export const experiencePreview: ExperiencePreviewSection = {
 			role: 'Full-Stack Engineer',
 			context: 'Sole Point Tech Solutions',
 			description:
-				'Building SaaS products including a multi-portal ATS, CMS platforms and client applications.'
+				'Building SaaS products including a multi-portal recruitment platform, CMS platforms and client applications.'
 		},
 		{
 			period: 'Sep 2024 – Nov 2025',
@@ -69,9 +69,9 @@ export const experiencePage = {
 			role: 'Full-Stack Engineer',
 			company: 'Sole Point Tech Solutions',
 			summary:
-				'Building production SaaS products including a multi-portal ATS, CMS platforms and client applications, owning features across architecture, frontend, backend APIs, database design, integrations, debugging and deployment.',
+				'Building production SaaS products including a multi-portal recruitment platform, CMS platforms and client applications, owning features across architecture, frontend, backend APIs, database design, integrations, debugging and deployment.',
 			contributions: [
-				'Built a multi-portal ATS platform using React, TypeScript, Node.js, PostgreSQL and Prisma — implementing RBAC, dynamic hiring lifecycles, candidate management, assessments and recruiter workflows.',
+				'Built a multi-portal recruitment platform using React, TypeScript, Node.js, PostgreSQL and Prisma — implementing RBAC, dynamic hiring lifecycles, candidate management, assessments and recruiter workflows.',
 				'Own features across architecture, frontend, backend APIs, database design, integrations, debugging and deployment.',
 				'Work across production SaaS products including CMS platforms and client applications.'
 			],

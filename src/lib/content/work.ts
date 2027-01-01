@@ -65,46 +65,46 @@ export const workPage: WorkPageContent = {
 			}
 		},
 		{
-			slug: 'ats-platform',
-			title: 'ATS Platform',
+			slug: 'recruitment-platform',
+			title: 'Recruitment Platform',
 			caption: 'Recruitment management',
-			href: '/work/ats-platform',
+			href: '/work/recruitment-platform',
 			category: 'Web',
 			media: {
-				alt: 'Illustrative mockup of the ATS Platform recruitment dashboard showing a three-column hiring pipeline.',
+				alt: 'Illustrative mockup of the Recruitment Platform dashboard showing a three-column hiring pipeline.',
 				width: 1600,
 				height: 1000,
 				avif: {
-					small: '/images/work/ats-480.avif',
-					medium: '/images/work/ats-800.avif',
-					large: '/images/work/ats-1600.avif'
+					small: '/images/work/recruitment-platform-480.avif',
+					medium: '/images/work/recruitment-platform-800.avif',
+					large: '/images/work/recruitment-platform-1600.avif'
 				},
 				webp: {
-					small: '/images/work/ats-480.webp',
-					medium: '/images/work/ats-800.webp',
-					large: '/images/work/ats-1600.webp'
+					small: '/images/work/recruitment-platform-480.webp',
+					medium: '/images/work/recruitment-platform-800.webp',
+					large: '/images/work/recruitment-platform-1600.webp'
 				}
 			}
 		},
 		{
-			slug: 'kreonow',
-			title: 'KreoNow',
+			slug: 'content-publishing-platform',
+			title: 'Content Publishing Platform',
 			caption: 'Content publishing',
-			href: '/work/kreonow',
+			href: '/work/content-publishing-platform',
 			category: 'Web',
 			media: {
-				alt: 'Illustrative mockup of the KreoNow content publishing editor showing a draft article with scheduling and tags.',
+				alt: 'Illustrative mockup of the Content Publishing Platform editor showing a draft article with scheduling and tags.',
 				width: 1600,
 				height: 1000,
 				avif: {
-					small: '/images/work/kreonow-480.avif',
-					medium: '/images/work/kreonow-800.avif',
-					large: '/images/work/kreonow-1600.avif'
+					small: '/images/work/content-publishing-platform-480.avif',
+					medium: '/images/work/content-publishing-platform-800.avif',
+					large: '/images/work/content-publishing-platform-1600.avif'
 				},
 				webp: {
-					small: '/images/work/kreonow-480.webp',
-					medium: '/images/work/kreonow-800.webp',
-					large: '/images/work/kreonow-1600.webp'
+					small: '/images/work/content-publishing-platform-480.webp',
+					medium: '/images/work/content-publishing-platform-800.webp',
+					large: '/images/work/content-publishing-platform-1600.webp'
 				}
 			}
 		},

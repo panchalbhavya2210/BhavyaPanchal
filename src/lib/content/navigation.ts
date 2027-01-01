@@ -15,7 +15,7 @@ export const primaryNavigation: NavItem[] = [
 
 /**
  * Home is active only at "/"; section routes remain active on nested paths
- * such as /work/ats-platform. Trailing slashes are tolerated.
+ * such as /work/recruitment-platform. Trailing slashes are tolerated.
  */
 export function isNavItemActive(href: string, pathname: string): boolean {
 	const normalize = (value: string) => (value.length > 1 ? value.replace(/\/+$/, '') : value);
